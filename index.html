@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Akshat Tiwari — Hobbies & Interests</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#050816;
+      --bg-soft:#0b1020;
+      --card:#050b18;
+      --muted:#9ca3af;
+      --accent1:#ff6b9d;
+      --accent2:#6bd1ff;
+      --accent3:#7bffb2;
+      --glass: rgba(15,23,42,0.75);
+      --border-glass:rgba(148,163,184,0.22);
+      --radius:18px;
+      --maxw:1080px;
+      --blur:18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(107,209,255,0.24) 0, transparent 50%),
+        radial-gradient(circle at 90% 100%, rgba(255,107,157,0.24) 0, transparent 55%),
+        radial-gradient(circle at 0% 85%, rgba(123,255,178,0.28) 0, transparent 55%),
+        linear-gradient(180deg,#020617 0%, #020617 40%, #020617 100%);
+      color:#e5edf7;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px 18px 40px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      position:relative;
+      overflow-x:hidden;
+    }
+
+    /* soft orbiting glow */
+    .orb{
+      position:fixed;
+      width:260px;height:260px;
+      border-radius:999px;
+      filter:blur(60px);
+      opacity:0.8;
+      z-index:-2;
+      pointer-events:none;
+      mix-blend-mode:screen;
+      animation:float 18s ease-in-out infinite alternate;
+    }
+    .orb.one{background:rgba(107,209,255,0.42);top:-80px;left:-40px}
+    .orb.two{background:rgba(255,107,157,0.4);bottom:-60px;right:-40px;animation-delay:3s}
+    @keyframes float{
+      from{transform:translate3d(0,0,0)}
+      to{transform:translate3d(40px,30px,0)}
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--maxw);
+      display:grid;
+      grid-template-columns:1fr;
+      gap:22px;
+      position:relative;
+      z-index:1;
+    }
+
+    /* Utility */
+    h1,h2,h3,h4{font-weight:600;letter-spacing:0.01em}
+    h2{font-size:20px;margin:0 0 10px}
+    h3{margin:0 0 10px}
+    p{line-height:1.5}
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:3px 10px;
+      border-radius:999px;
+      font-size:11px;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+      background:linear-gradient(120deg,rgba(107,209,255,0.12),rgba(255,107,157,0.12));
+      color:#cbd5f5;
+      border:1px solid rgba(148,163,184,0.26);
+    }
+    .eyebrow span.dot{
+      width:6px;height:6px;
+      border-radius:999px;
+      background:radial-gradient(circle,var(--accent2),transparent);
+    }
+
+    header.hero{
+      background:radial-gradient(circle at top left,rgba(107,209,255,0.18),transparent 60%),
+                  radial-gradient(circle at bottom right,rgba(255,107,157,0.16),transparent 55%),
+                  linear-gradient(135deg,rgba(15,23,42,0.9),rgba(15,23,42,0.96));
+      border-radius:26px;
+      padding:24px 24px 22px;
+      display:flex;
+      gap:22px;
+      align-items:center;
+      box-shadow:
+        0 22px 60px rgba(15,23,42,0.92),
+        0 0 0 1px rgba(148,163,184,0.2);
+      position:relative;
+      overflow:hidden;
+      backdrop-filter:blur(var(--blur));
+    }
+
+    header.hero::after{
+      content:'';
+      position:absolute;
+      width:220px;height:220px;
+      border-radius:999px;
+      background:conic-gradient(from 180deg,rgba(107,209,255,0.15),rgba(255,107,157,0.26),rgba(123,255,178,0.2),transparent,rgba(107,209,255,0.15));
+      filter:blur(38px);
+      opacity:0.6;
+      top:-120px;right:-110px;
+      pointer-events:none;
+    }
+
+    .profile{
+      flex-shrink:0;
+      width:118px;
+      height:118px;
+      border-radius:24px;
+      padding:3px;
+      background:linear-gradient(135deg,var(--accent2),var(--accent1));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:
+        0 18px 40px rgba(15,23,42,0.95),
+        0 0 0 1px rgba(148,163,184,0.35);
+    }
+
+    .profile-inner{
+      width:100%;height:100%;
+      border-radius:20px;
+      overflow:hidden;
+      background:#020617;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#e5e7eb;
+      font-weight:800;
+      font-size:26px;
+    }
+
+    .profile-inner img{
+      width:100%;height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .hero-content h1{
+      margin:6px 0 4px;
+      font-size:24px;
+    }
+    .hero-tagline{
+      margin:0;
+      color:#cbd5f5;
+      font-size:14px;
+    }
+
+    .hero-sub{
+      margin-top:8px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      font-size:11px;
+    }
+    .pill{
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid rgba(148,163,184,0.4);
+      background:rgba(15,23,42,0.5);
+      color:#e5e7eb;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      white-space:nowrap;
+    }
+    .pill-dot{
+      width:6px;height:6px;border-radius:999px;background:var(--accent3);
+    }
+
+    .actions{
+      margin-top:14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      padding:10px 16px;
+      border-radius:999px;
+      border:0;
+      cursor:pointer;
+      font-weight:600;
+      font-size:13px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      letter-spacing:0.01em;
+      transition:transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
+      will-change:transform;
+    }
+    .btn-primary{
+      background:linear-gradient(120deg,var(--accent2),var(--accent1));
+      color:#020617;
+      box-shadow:0 14px 32px rgba(15,23,42,0.9);
+    }
+    .btn-primary:hover{
+      transform:translateY(-1px) scale(1.01);
+      box-shadow:0 18px 40px rgba(15,23,42,0.96);
+    }
+    .btn-ghost{
+      background:rgba(15,23,42,0.85);
+      color:#e5edf7;
+      border:1px solid rgba(148,163,184,0.55);
+    }
+    .btn-ghost:hover{
+      transform:translateY(-1px);
+      border-color:var(--accent2);
+      background:rgba(15,23,42,0.95);
+    }
+
+    main.grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+      gap:22px;
+      align-items:flex-start;
+    }
+
+    .card{
+      background:var(--glass);
+      padding:18px 16px 16px;
+      border-radius:var(--radius);
+      box-shadow:
+        0 18px 40px rgba(15,23,42,0.95),
+        0 0 0 1px var(--border-glass);
+      backdrop-filter:blur(var(--blur));
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle at top left,rgba(148,163,184,0.12),transparent 60%);
+      opacity:0.45;
+      pointer-events:none;
+    }
+
+    .card > *{position:relative;z-index:1}
+
+    .about p{
+      color:var(--muted);
+      margin:0;
+      font-size:14px;
+    }
+
+    .meta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:10px;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .meta-chip{
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px dashed rgba(148,163,184,0.5);
+      background:rgba(15,23,42,0.72);
+    }
+
+    .section-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      margin-bottom:6px;
+    }
+    .section-caption{
+      font-size:11px;
+      color:var(--muted);
+    }
+
+    /* Hobbies */
+    .hobby-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      margin-top:12px;
+    }
+    .hobby{
+      background:linear-gradient(145deg,rgba(15,23,42,0.9),rgba(15,23,42,0.7));
+      padding:11px 10px;
+      border-radius:14px;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      border:1px solid rgba(148,163,184,0.35);
+      transition:transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease, background 150ms ease;
+    }
+    .hobby:hover{
+      transform:translateY(-2px);
+      border-color:var(--accent2);
+      box-shadow:0 14px 26px rgba(15,23,42,0.95);
+      background:linear-gradient(150deg,rgba(15,23,42,0.96),rgba(8,47,73,0.9));
+    }
+    .hobby .emoji{
+      font-size:20px;
+      width:38px;height:38px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:radial-gradient(circle,rgba(148,163,184,0.16),transparent 65%);
+      flex-shrink:0;
+    }
+    .hobby h4{
+      margin:0 0 3px;
+      font-size:14px;
+    }
+    .hobby p{
+      margin:0;
+      font-size:12px;
+      color:var(--muted);
+    }
+    .hobby-tag{
+      font-size:11px;
+      margin-top:4px;
+      opacity:0.8;
+    }
+
+    /* Portfolio */
+    .portfolio-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+      margin-top:12px;
+    }
+    .thumb{
+      position:relative;
+      height:86px;
+      border-radius:14px;
+      background:
+        linear-gradient(140deg,rgba(15,23,42,0.98),rgba(8,47,73,0.9)),
+        radial-gradient(circle at 0 0,rgba(107,209,255,0.3),transparent 55%);
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      padding:8px 10px;
+      font-size:11px;
+      color:var(--muted);
+      border:1px solid rgba(148,163,184,0.4);
+      overflow:hidden;
+      cursor:pointer;
+      transition:transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .thumb:hover{
+      transform:translateY(-3px) scale(1.01);
+      border-color:var(--accent1);
+      box-shadow:0 18px 34px rgba(15,23,42,0.98);
+    }
+    .thumb-label{
+      max-width:70%;
+      position:relative;
+      z-index:1;
+    }
+    .thumb-tag{
+      font-size:10px;
+      opacity:0.85;
+    }
+
+    aside.right{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    .contact-block h3{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .contact-chip{
+      padding:4px 9px;
+      border-radius:999px;
+      border:1px solid rgba(148,163,184,0.4);
+      font-size:11px;
+      color:var(--muted);
+    }
+
+    .contact-links{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-top:10px;
+    }
+    .contact-links a{
+      text-decoration:none;
+      font-size:13px;
+      font-weight:500;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      padding:9px 11px;
+      border-radius:999px;
+      transition:background 150ms ease, transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+    }
+    .contact-links a span.label{
+      display:flex;align-items:center;gap:8px;
+    }
+    .contact-links a span.hint{
+      font-size:11px;opacity:0.85;
+    }
+    .contact-primary{
+      background:linear-gradient(120deg,var(--accent2),var(--accent1));
+      color:#020617;
+      box-shadow:0 14px 32px rgba(15,23,42,0.9);
+      border:0;
+    }
+    .contact-primary:hover{
+      transform:translateY(-1px);
+      box-shadow:0 16px 36px rgba(15,23,42,0.98);
+    }
+    .contact-secondary{
+      background:rgba(15,23,42,0.88);
+      color:#e5edf7;
+      border:1px solid rgba(148,163,184,0.5);
+    }
+    .contact-secondary:hover{
+      background:rgba(15,23,42,0.96);
+      border-color:var(--accent2);
+      transform:translateY(-1px);
+    }
+
+    .extras{
+      font-size:13px;
+      color:var(--muted);
+    }
+    .extras ul{
+      padding-left:18px;
+      margin:6px 0 0;
+      list-style:square;
+    }
+    .extras li{
+      margin-bottom:4px;
+    }
+
+    footer{
+      opacity:0.65;
+      text-align:center;
+      padding:6px 2px 0;
+      margin-top:2px;
+      font-size:12px;
+      color:var(--muted);
+    }
+    footer span.heart{
+      color:var(--accent1);
+    }
+
+    /* Animation */
+    .fade-up{
+      opacity:0;
+      transform:translateY(8px);
+      animation:fadeUp 700ms ease forwards;
+    }
+    .fade-up.delay-1{animation-delay:90ms}
+    .fade-up.delay-2{animation-delay:160ms}
+    .fade-up.delay-3{animation-delay:220ms}
+    @keyframes fadeUp{
+      to{opacity:1;transform:none}
+    }
+
+    /* Responsive */
+    @media (max-width:960px){
+      main.grid{grid-template-columns:1fr}
+      aside.right{order:-1}
+      header.hero{align-items:flex-start}
+    }
+    @media (max-width:640px){
+      body{padding:20px 14px 24px}
+      header.hero{
+        padding:18px 16px 18px;
+        gap:16px;
+      }
+      .profile{width:96px;height:96px}
+      .hero-content h1{font-size:20px}
+      .portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .hobby-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:420px){
+      .actions{flex-direction:column;align-items:stretch}
+      .portfolio-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <div class="wrap">
+
+    <!-- HERO -->
+    <header class="hero fade-up">
+      <div class="profile">
+        <div class="profile-inner">
+          <!-- Replace profile.jpg with your photo -->
+          <img src="BG.PNG.jpg" alt="Akshat profile">
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <h1>Hi, I’m Akshat Tiwari</h1>
+        <p class="hero-tagline">
+          I like turning small, real moments into visuals..through films, photos and music that feel honest, not overproduced.
+        </p>
+
+        <div class="hero-sub">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            BCA (Data Science) • 2025–28
+          </div>
+          <div class="pill">
+            🎬 Filmmaking • 📸 Photography • 🎧 Music
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.instagram.com/reel/DL2jDDZp9HU/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==" target="_blank">
+            ▶ Watch My Reel
+          </a>
+          <a class="btn btn-ghost" href="Akshat_Tiwari_Resume-1.pdf" download>
+            ⬇ Download CV
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- LEFT: About + Hobbies + Portfolio -->
+      <section>
+        <div class="card about fade-up delay-1">
+          <div class="section-header">
+            <h2>About</h2>
+            <span class="section-caption">quick context</span>
+          </div>
+          <p>
+            I’m an undergrad BCA (Data Science) student who loves filmmaking, photography and music.
+            I enjoy capturing everyday life, small details, and raw emotions especially the parts most people overlook.
+            My goal is to blend storytelling with visuals and tech to build things that feel personal, not generic.
+          </p>
+
+          <div class="meta-row">
+            <div class="meta-chip">Based in Uttar Pradesh, India</div>
+          </div>
+        </div>
+
+        <div class="card hobbies fade-up delay-2">
+          <div class="section-header">
+            <h2>Hobbies & Interests</h2>
+            <span class="section-caption">what keeps me curious</span>
+          </div>
+          <div class="hobby-grid">
+            <div class="hobby">
+              <div class="emoji">🎬</div>
+              <div>
+                <h4>Filmmaking</h4>
+                <p>Short, story-led videos, mostly shot on phone, focused on mood, framing and real emotions.</p>
+                <div class="hobby-tag">Fav vibe: raw, handheld, slightly imperfect.</div>
+              </div>
+            </div>
+
+            <div class="hobby">
+              <div class="emoji">📸</div>
+              <div>
+                <h4>Photography</h4>
+                <p>Street and portraits.. chasing light, silhouettes, and honest moments instead of perfect poses.</p>
+                <div class="hobby-tag">Sometimes just walking with a camera is therapy.</div>
+              </div>
+            </div>
+
+            <div class="hobby">
+              <div class="emoji">🎧</div>
+              <div>
+                <h4>Music</h4>
+                <p>J. Cole for perspective, Stephen Sanchez for feelings. Lyrics, stories and production details fascinate me.</p>
+                <div class="hobby-tag">If it doesn’t make me think or feel, I skip</div>
+              </div>
+            </div>
+
+            <div class="hobby">
+              <div class="emoji">📚</div>
+              <div>
+                <h4>Philosophy & Reflection</h4>
+                <p>Writing small notes on life, choices, and trying to understand myself and people better.</p>
+                <div class="hobby-tag">Big questions, quiet thoughts.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card portfolio fade-up delay-3">
+          <div class="section-header">
+            <h2>Portfolio (Samples)</h2>
+            
+          </div>
+
+          <div class="portfolio-grid">
+            <!-- Reel 1 -->
+            <a class="thumb" href="https://www.instagram.com/reel/DL2jDDZp9HU/" target="_blank">
+              <img src="video-thumbnail1.jpg" alt="Reel 1" style="position:absolute; width:100%; height:100%; object-fit:cover; border-radius:14px; z-index:0;">
+              <div class="thumb-label">
+                <strong>Reel 1</strong><br>
+                <span class="thumb-tag">Short, emotional visual story.</span>
+              </div>
+            </a>
+
+            <!-- Reel 2 -->
+            <a class="thumb" href="https://www.instagram.com/reel/DQZrKItEk45/" target="_blank">
+              <img src="video-thumbnail2.jpg" alt="Reel 2" style="position:absolute; width:100%; height:100%; object-fit:cover; border-radius:14px; z-index:0;">
+              <div class="thumb-label">
+                <strong>Reel 2</strong><br>
+                <span class="thumb-tag">Another slice-of-life reel.</span>
+              </div>
+            </a>
+
+            <!-- Photo 1 -->
+            <a class="thumb" href="YOUR_LINK_HERE" target="_blank">
+              <img src="photo1.jpg" alt="Photo 1" style="position:absolute; width:100%; height:100%; object-fit:cover; border-radius:14px; z-index:0;">
+              <div class="thumb-label">
+                <strong>Photo 1</strong><br>
+                <span class="thumb-tag">Street frame with light, shadow and motion.</span>
+              </div>
+            </a>
+
+            <!-- Photo 2 -->
+            <a class="thumb" href="YOUR_LINK_HERE" target="_blank">
+              <img src="photo2.jpg" alt="Photo 2" style="position:absolute; width:100%; height:100%; object-fit:cover; border-radius:14px; z-index:0;">
+              <div class="thumb-label">
+                <strong>Photo 2</strong><br>
+                <span class="thumb-tag">Another moment from everyday streets.</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Contact + Extras -->
+      <aside class="right">
+        <div class="card contact-block fade-up delay-1">
+  <h3>Contact & Links</h3>
+
+  <div class="contact-links">
+    <a class="contact-primary" href="mailto:akshateraxo@gmail.com">
+      <span class="label">📩 Email me</span>
+      <span class="hint">Let’s build something</span>
+    </a>
+
+    <a class="contact-secondary" href="https://www.instagram.com/manzarnama.akshat/" target="_blank">
+      <span class="label">📷 Instagram</span>
+      <span class="hint">@manzarnama.akshat</span>
+    </a>
+
+    <a class="contact-secondary" href="https://www.youtube.com/@da.python" target="_blank">
+      <span class="label">▶ YouTube</span>
+      <span class="hint">films • edits • experiments</span>
+    </a>
+  </div>
+</div>
+
+
+        <div class="card extras fade-up delay-2">
+          <h3>Note</h3>
+          <p>This is a L&T Edutech college project, here's our team</p>
+          <ul>
+            <li>Akshat Tiwari</li>
+            <li>Shanvi</li>
+            <li>Om Prakash</li>
+            <li>Aryan Singh</li>
+          </ul>
+          <p style="margin-top:8px;font-size:12px;">
+          </p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      Built with <span class="heart">❤</span> & curiosity
+    </footer>
+  </div>
+</body>
+</html>
